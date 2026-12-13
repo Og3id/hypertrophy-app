@@ -5122,24 +5122,30 @@
             } catch (e) {}
         }
 
-        function syncNativeLiveActivity(forceEnd = false) {
+function syncNativeLiveActivity(forceEnd = false) {
             const plugin = window.Capacitor?.Plugins?.LiveActivityPlugin;
-            if (!plugin) return;
+            if (!plugin) return false;
             try {
                 if (forceEnd || timerState.remaining <= 0) {
                     plugin.endAll().catch(() => {});
-                    return;
+                    return true;
                 }
                 plugin.startOrUpdate({
                     remainingSeconds: Math.max(1, Math.ceil(timerState.remaining)),
                     exerciseName: timerState.exerciseName || 'Recupero',
                     isPaused: !timerState.running
                 }).catch(() => {});
-            } catch (e) {}
+                return true;
+            } catch (e) {
+                return false;
+            }
         }
 
         function syncBackgroundLockScreenAudio() {
-            syncNativeLiveActivity(false);
+            if (syncNativeLiveActivity(false)) {
+                if (silentKeepAliveAudio) silentKeepAliveAudio.pause();
+                return;
+            }
 
             const totalDur = Math.max(1, Math.ceil(timerState.duration || 150));
             const audioEl = ensureSilentAudioElement(totalDur);
