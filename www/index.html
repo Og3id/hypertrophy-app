@@ -2609,7 +2609,7 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // 3. Figura atletica monocromatica scolpita (testa di profilo, deltoide, pettorali e addome)
+                // 3. Figura atletica monocromatica scolpita
                 ctx.save();
                 const bodyGrad = ctx.createLinearGradient(110, 80, 390, 410);
                 bodyGrad.addColorStop(0, '#E5E5EA');
@@ -2617,7 +2617,6 @@
                 bodyGrad.addColorStop(0.7, '#3A3A3C');
                 bodyGrad.addColorStop(1, '#141416');
 
-                // Testa e chioma stilizzata
                 ctx.fillStyle = '#2C2C2E';
                 ctx.beginPath();
                 ctx.ellipse(258, 92, 42, 38, -0.25, 0, Math.PI * 2);
@@ -2625,18 +2624,15 @@
 
                 ctx.fillStyle = bodyGrad;
                 ctx.beginPath();
-                // Profilo viso rivolto a destra + collo + spalle + torso
                 ctx.moveTo(278, 72);
                 ctx.quadraticCurveTo(308, 86, 312, 108);
                 ctx.lineTo(318, 120);
                 ctx.lineTo(308, 128);
                 ctx.quadraticCurveTo(312, 144, 294, 150);
                 ctx.lineTo(286, 178);
-                // Spalla destra
                 ctx.quadraticCurveTo(366, 186, 396, 248);
                 ctx.quadraticCurveTo(418, 305, 412, 395);
                 ctx.lineTo(106, 395);
-                // Braccio e deltoide sinistro in primo piano
                 ctx.quadraticCurveTo(96, 290, 124, 224);
                 ctx.quadraticCurveTo(152, 176, 218, 174);
                 ctx.lineTo(226, 134);
@@ -2644,7 +2640,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Luci scolpite su deltoide, pettorali e fascia addominale
                 const highlight = ctx.createRadialGradient(178, 226, 8, 186, 232, 92);
                 highlight.addColorStop(0, 'rgba(255,255,255,0.75)');
                 highlight.addColorStop(0.55, 'rgba(174,174,178,0.25)');
@@ -2654,7 +2649,6 @@
                 ctx.arc(182, 232, 90, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Ombreggiatura anatomica pettorali & addome
                 ctx.strokeStyle = 'rgba(10, 10, 12, 0.72)';
                 ctx.lineWidth = 4;
                 ctx.beginPath();
@@ -2669,7 +2663,6 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Sfumatura scura in basso per far risaltare il bilanciere bianco
                 const bottomFade = ctx.createLinearGradient(0, 310, 0, 500);
                 bottomFade.addColorStop(0, 'rgba(8,8,10,0)');
                 bottomFade.addColorStop(0.65, 'rgba(8,8,10,0.88)');
@@ -2677,7 +2670,7 @@
                 ctx.fillStyle = bottomFade;
                 ctx.fillRect(0, 310, 512, 202);
 
-                // 4. Manubrio / Bilanciere bianco metallizzato in basso (3 dischi per lato)
+                // 4. Bilanciere bianco metallizzato in basso
                 ctx.save();
                 const metalGrad = ctx.createLinearGradient(0, 355, 0, 445);
                 metalGrad.addColorStop(0, '#FFFFFF');
@@ -2688,14 +2681,11 @@
                 ctx.shadowBlur = 14;
                 ctx.shadowOffsetY = 4;
 
-                // Barra centrale
                 ctx.beginPath();
                 ctx.roundRect(198, 391, 116, 18, 6);
-                // Dischi sinistra (interno -> esterno)
                 ctx.roundRect(176, 356, 22, 88, 9);
                 ctx.roundRect(150, 368, 20, 64, 8);
                 ctx.roundRect(126, 380, 18, 40, 7);
-                // Dischi destra (interno -> esterno)
                 ctx.roundRect(314, 356, 22, 88, 9);
                 ctx.roundRect(342, 368, 20, 64, 8);
                 ctx.roundRect(368, 380, 18, 40, 7);
@@ -4208,12 +4198,10 @@
                     </defs>
 
                     <g filter="url(#bodyDropShadow)">
-                        <!-- Cranio, Mascella & Lineamenti 3D -->
                         <path d="M96 14 C96 5, 124 5, 124 14 C126 23, 125 35, 119 42 C115 47, 113 49, 110 49 C107 49, 105 47, 101 42 C95 35, 94 23, 96 14 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.9"/>
                         <path d="M96 16 C96 6, 124 6, 124 16 C121 11, 99 11, 96 16 Z" fill="#3A3A3C"/>
                         <ellipse cx="94.8" cy="27" rx="2.1" ry="4.6" fill="#8E8E93" stroke="#2C2C2E" stroke-width="0.6"/>
                         <ellipse cx="125.2" cy="27" rx="2.1" ry="4.6" fill="#8E8E93" stroke="#2C2C2E" stroke-width="0.6"/>
-                        <!-- Arcate sopracciliari, occhi, zigomi, naso e mento -->
                         <path d="M100 22 Q105 20 108.5 22 M111.5 22 Q115 20 120 22" stroke="#1C1C1E" stroke-width="1.2" fill="none" stroke-linecap="round"/>
                         <ellipse cx="104.5" cy="24.5" rx="1.4" ry="1" fill="#1C1C1E"/>
                         <ellipse cx="115.5" cy="24.5" rx="1.4" ry="1" fill="#1C1C1E"/>
@@ -4221,17 +4209,14 @@
                         <path d="M105.5 36.5 Q110 35.2 114.5 36.5" stroke="#2C2C2E" stroke-width="1" fill="none" stroke-linecap="round"/>
                         <path d="M106 42 Q110 43.5 114 42" stroke="#48484A" stroke-width="0.8" fill="none"/>
 
-                        <!-- Collo & Sternocleidomastoideo -->
                         <path d="M100 45 L120 45 L125 63 L95 63 Z" fill="url(#muscleSilverDeep)" stroke="#242426" stroke-width="0.8"/>
                         <path d="M101 46 L109 62 M119 46 L111 62" stroke="#1C1C1E" stroke-width="1.2" opacity="0.75"/>
 
-                        <!-- Trapezio Superiore (3D) -->
                         <g ${gl('Schiena')}>
                             <path d="M97 53 L71 64 L96 64 Z" fill="${f('Schiena')}" stroke="${st('Schiena')}" stroke-width="0.8"/>
                             <path d="M123 53 L149 64 L124 64 Z" fill="${f('Schiena')}" stroke="${st('Schiena')}" stroke-width="0.8"/>
                         </g>
 
-                        <!-- Deltoidi (3 Capi: Anteriore, Laterale, Posteriore con striature) -->
                         <g ${gl('Spalle')}>
                             <path d="M71 62 C53 63, 44 77, 47 96 C55 99, 64 94, 69 83 Z" fill="${f('Spalle')}" stroke="${st('Spalle')}" stroke-width="0.95"/>
                             <path d="M63 65 C55 73, 52 84, 53 95 M67 69 C61 77, 59 85, 60 92" stroke="#1C1C1E" stroke-width="0.7" opacity="0.55" fill="none"/>
@@ -4239,7 +4224,6 @@
                             <path d="M157 65 C165 73, 168 84, 167 95 M153 69 C159 77, 161 85, 160 92" stroke="#1C1C1E" stroke-width="0.7" opacity="0.55" fill="none"/>
                         </g>
 
-                        <!-- Gran Pettorale (Scolpito con volume 3D, fasci claveari e sterno-costali) -->
                         <g ${gl('Petto')}>
                             <path d="M70 63 L109 65 L109 99 C94 104, 74 100, 67 87 C66 78, 67 69, 70 63 Z" fill="${f('Petto')}" stroke="${st('Petto')}" stroke-width="1"/>
                             <path d="M70 72 Q90 75 108 73 M69 80 Q90 84 108 82 M70 88 Q90 93 108 91" stroke="#1C1C1E" stroke-width="0.65" opacity="0.5" fill="none"/>
@@ -4247,7 +4231,6 @@
                             <path d="M150 72 Q130 75 112 73 M151 80 Q130 84 112 82 M150 88 Q130 93 112 91" stroke="#1C1C1E" stroke-width="0.65" opacity="0.5" fill="none"/>
                         </g>
 
-                        <!-- Bicipiti (Capo Lungo e Capo Breve) & Brachiale -->
                         <g ${gl('Bicipiti')}>
                             <path d="M47 95 C40 108, 39 125, 45 136 C54 137, 63 126, 65 110 C66 99, 60 94, 47 95 Z" fill="${f('Bicipiti')}" stroke="${st('Bicipiti')}" stroke-width="0.95"/>
                             <path d="M55 97 C51 110, 50 122, 52 134" stroke="#1C1C1E" stroke-width="0.75" opacity="0.55" fill="none"/>
@@ -4255,7 +4238,6 @@
                             <path d="M165 97 C169 110, 170 122, 168 134" stroke="#1C1C1E" stroke-width="0.75" opacity="0.55" fill="none"/>
                         </g>
 
-                        <!-- Avambracci (Brachioradiale, Flessori) & Pugni Chiusi -->
                         <path d="M44 135 C35 150, 31 169, 33 185 L44 186 C49 170, 54 152, 53 136 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
                         <path d="M42 138 L37 179 M46 142 L41 181" stroke="#1C1C1E" stroke-width="0.65" opacity="0.55"/>
                         <path d="M32 185 C29 192, 32 201, 39 202 C45 202, 47 195, 44 186 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
@@ -4264,20 +4246,17 @@
                         <path d="M178 138 L183 179 M174 142 L179 181" stroke="#1C1C1E" stroke-width="0.65" opacity="0.55"/>
                         <path d="M188 185 C191 192, 188 201, 181 202 C175 202, 173 195, 176 186 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
 
-                        <!-- Gran Dorsale (Ali visibili frontalmente) -->
                         <g ${gl('Schiena')}>
                             <path d="M67 89 L78 102 L81 139 L71 133 C67 118, 65 102, 67 89 Z" fill="${fDark('Schiena')}" stroke="${st('Schiena')}" stroke-width="0.85"/>
                             <path d="M153 89 L142 102 L139 139 L149 133 C153 118, 155 102, 153 89 Z" fill="${fDark('Schiena')}" stroke="${st('Schiena')}" stroke-width="0.85"/>
                         </g>
 
-                        <!-- Dentato Anteriore & Obliqui Esterni -->
                         <g ${gl('Addome')}>
                             <path d="M77 98 L91 103 L91 174 L78 158 C76 138, 76 116, 77 98 Z" fill="${fDark('Addome')}" stroke="${st('Addome')}" stroke-width="0.75"/>
                             <path d="M78 108 L88 113 M78 117 L88 122 M78 126 L88 131" stroke="#1C1C1E" stroke-width="0.7" opacity="0.55"/>
                             <path d="M143 98 L129 103 L129 174 L142 158 C144 138, 144 116, 143 98 Z" fill="${fDark('Addome')}" stroke="${st('Addome')}" stroke-width="0.75"/>
                             <path d="M142 108 L132 113 M142 117 L132 122 M142 126 L132 131" stroke="#1C1C1E" stroke-width="0.7" opacity="0.55"/>
 
-                            <!-- Retto dell'Addome (8 Tasselli Scolpiti in rilievo 3D) -->
                             <rect x="92" y="102" width="16.5" height="15" rx="4.5" fill="${f('Addome')}" stroke="${st('Addome')}" stroke-width="0.9"/>
                             <rect x="92" y="119" width="16.5" height="16" rx="4.5" fill="${f('Addome')}" stroke="${st('Addome')}" stroke-width="0.9"/>
                             <rect x="92.5" y="137" width="16" height="17" rx="4.5" fill="${f('Addome')}" stroke="${st('Addome')}" stroke-width="0.9"/>
@@ -4289,35 +4268,28 @@
                             <path d="M111.5 156 L126 156 L121 175 L111.5 182 Z" fill="${f('Addome')}" stroke="${st('Addome')}" stroke-width="0.9"/>
                         </g>
 
-                        <!-- Linea Alba & Legamento Inguinale Tendineo -->
                         <line x1="110" y1="66" x2="110" y2="184" stroke="url(#tendonSheen3D)" stroke-width="1.8"/>
                         <path d="M80 160 L110 190 L140 160" fill="none" stroke="url(#tendonSheen3D)" stroke-width="2.4" stroke-linecap="round"/>
 
-                        <!-- Adduttori / Interno Coscia -->
                         <g ${gl('Femorali/Glutei')}>
                             <path d="M98 184 L107 192 L102 248 L93 236 Z" fill="${fDark('Femorali/Glutei')}" stroke="${st('Femorali/Glutei')}" stroke-width="0.75"/>
                             <path d="M122 184 L113 192 L118 248 L127 236 Z" fill="${fDark('Femorali/Glutei')}" stroke="${st('Femorali/Glutei')}" stroke-width="0.75"/>
                         </g>
 
-                        <!-- Quadricipiti (Vasto Laterale, Retto Femorale, Vasto Mediale a goccia, Sartorio) -->
                         <g ${gl('Quadricipiti')}>
-                            <!-- Gamba Sinistra -->
                             <path d="M77 162 C65 185, 64 225, 73 263 L81 265 C78 228, 79 192, 85 168 Z" fill="${f('Quadricipiti')}" stroke="${st('Quadricipiti')}" stroke-width="0.9"/>
                             <path d="M85 168 C79 198, 79 234, 83 266 L93 266 C95 234, 95 198, 92 174 Z" fill="${f('Quadricipiti')}" stroke="${st('Quadricipiti')}" stroke-width="0.9"/>
                             <path d="M93 216 C88 235, 88 256, 95 268 C101 264, 102 244, 98 223 Z" fill="${f('Quadricipiti')}" stroke="${st('Quadricipiti')}" stroke-width="0.9"/>
                             <path d="M71 196 L78 214 M70 218 L77 235 M87 188 L87 248" stroke="#1C1C1E" stroke-width="0.6" opacity="0.45"/>
-                            <!-- Gamba Destra -->
                             <path d="M143 162 C155 185, 156 225, 147 263 L139 265 C142 228, 141 192, 135 168 Z" fill="${f('Quadricipiti')}" stroke="${st('Quadricipiti')}" stroke-width="0.9"/>
                             <path d="M135 168 C141 198, 141 234, 137 266 L127 266 C125 234, 125 198, 128 174 Z" fill="${f('Quadricipiti')}" stroke="${st('Quadricipiti')}" stroke-width="0.9"/>
                             <path d="M127 216 C132 235, 132 256, 125 268 C119 264, 118 244, 122 223 Z" fill="${f('Quadricipiti')}" stroke="${st('Quadricipiti')}" stroke-width="0.9"/>
                             <path d="M149 196 L142 214 M150 218 L143 235 M133 188 L133 248" stroke="#1C1C1E" stroke-width="0.6" opacity="0.45"/>
                         </g>
 
-                        <!-- Rotule & Tendini Rotulei -->
                         <ellipse cx="87" cy="276" rx="8.5" ry="9.5" fill="url(#tendonSheen3D)" stroke="#3A3A3C" stroke-width="0.85"/>
                         <ellipse cx="133" cy="276" rx="8.5" ry="9.5" fill="url(#tendonSheen3D)" stroke="#3A3A3C" stroke-width="0.85"/>
 
-                        <!-- Polpacci (Gastrocnemio & Tibiale Anteriore) -->
                         <g ${gl('Polpacci')}>
                             <path d="M77 288 C68 306, 69 333, 78 355 L83 355 C80 333, 81 308, 84 288 Z" fill="${f('Polpacci')}" stroke="${st('Polpacci')}" stroke-width="0.85"/>
                             <path d="M92 288 C100 306, 99 333, 91 355 L86 355 C89 333, 88 308, 86 288 Z" fill="${f('Polpacci')}" stroke="${st('Polpacci')}" stroke-width="0.85"/>
@@ -4326,7 +4298,6 @@
                             <path d="M128 288 C120 306, 121 333, 129 355 L134 355 C131 333, 132 308, 134 288 Z" fill="${f('Polpacci')}" stroke="${st('Polpacci')}" stroke-width="0.85"/>
                         </g>
 
-                        <!-- Cresta Tibiale & Piedi Anatomici -->
                         <path d="M84 287 L87 287 L86 369 L81 369 Z" fill="url(#tendonSheen3D)"/>
                         <path d="M136 287 L133 287 L134 369 L139 369 Z" fill="url(#tendonSheen3D)"/>
                         <path d="M79 369 L87 369 L89 385 C84 389, 73 389, 70 384 C72 378, 76 373, 79 369 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
@@ -4337,18 +4308,15 @@
                 <!-- VISTA POSTERIORE 3D SCOLPITA -->
                 <svg viewBox="0 0 220 420" style="width: 152px; height: 290px; overflow: visible;">
                     <g filter="url(#bodyDropShadow)">
-                        <!-- Cranio Posteriore & Nuca -->
                         <path d="M96 14 C96 5, 124 5, 124 14 C126 23, 124 35, 119 42 L101 42 C96 35, 94 23, 96 14 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.9"/>
                         <path d="M96 22 C102 28, 118 28, 124 22 C124 9, 96 9, 96 22 Z" fill="#48484A" opacity="0.72"/>
                         <path d="M100 41 L120 41 L125 58 L95 58 Z" fill="url(#muscleSilverDeep)" stroke="#242426" stroke-width="0.8"/>
 
-                        <!-- Deltoidi Posteriori (3D) -->
                         <g ${gl('Spalle')}>
                             <path d="M71 60 C53 62, 44 77, 47 96 C55 98, 65 92, 70 81 Z" fill="${f('Spalle')}" stroke="${st('Spalle')}" stroke-width="0.95"/>
                             <path d="M149 60 C167 62, 176 77, 173 96 C165 98, 155 92, 150 81 Z" fill="${f('Spalle')}" stroke="${st('Spalle')}" stroke-width="0.95"/>
                         </g>
 
-                        <!-- Schiena Completa (Trapezio a diamante, Infraspinato, Grande Rotondo, Gran Dorsale) -->
                         <g ${gl('Schiena')}>
                             <path d="M97 51 L123 51 L148 64 L126 85 L110 126 L94 85 L72 64 Z" fill="${f('Schiena')}" stroke="${st('Schiena')}" stroke-width="0.95"/>
                             <path d="M70 65 L93 82 L75 95 C68 85, 67 74, 70 65 Z" fill="${fDark('Schiena')}" stroke="${st('Schiena')}" stroke-width="0.85"/>
@@ -4358,11 +4326,9 @@
                             <path d="M76 105 L104 128 M79 120 L105 142 M144 105 L116 128 M141 120 L115 142" stroke="#1C1C1E" stroke-width="0.7" opacity="0.5"/>
                         </g>
 
-                        <!-- Solco Spinale & Fascia Toracolombare -->
                         <line x1="110" y1="51" x2="110" y2="177" stroke="#1C1C1E" stroke-width="2"/>
                         <path d="M110 132 L123 162 L110 177 L97 162 Z" fill="url(#tendonSheen3D)" opacity="0.9"/>
 
-                        <!-- Tricipiti (Capo Lungo, Laterale e Tendine a ferro di cavallo) -->
                         <g ${gl('Tricipiti')}>
                             <path d="M47 95 C40 107, 40 126, 46 137 C56 137, 65 125, 67 107 C67 96, 59 93, 47 95 Z" fill="${f('Tricipiti')}" stroke="${st('Tricipiti')}" stroke-width="0.95"/>
                             <path d="M55 96 L53 122 M53 122 L48 135 M53 122 L59 134" stroke="#1C1C1E" stroke-width="0.8" opacity="0.6" fill="none"/>
@@ -4371,14 +4337,12 @@
                             <path d="M165 96 L167 122 M167 122 L172 135 M167 122 L161 134" stroke="#1C1C1E" stroke-width="0.8" opacity="0.6" fill="none"/>
                         </g>
 
-                        <!-- Avambracci Posteriori & Mani -->
                         <path d="M45 136 C36 150, 31 170, 33 186 L44 187 C49 170, 54 152, 54 136 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
                         <path d="M32 186 C29 193, 32 201, 39 202 C45 202, 47 195, 44 187 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
 
                         <path d="M175 136 C184 150, 189 170, 187 186 L176 187 C171 170, 166 152, 166 136 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
                         <path d="M188 186 C191 193, 188 201, 181 202 C175 202, 173 195, 176 187 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
 
-                        <!-- Glutei & Femorali (Ischiocrurali) -->
                         <g ${gl('Femorali/Glutei')}>
                             <path d="M83 158 C72 169, 71 193, 82 205 C95 212, 108 206, 109 191 L109 174 Z" fill="${f('Femorali/Glutei')}" stroke="${st('Femorali/Glutei')}" stroke-width="1"/>
                             <path d="M137 158 C148 169, 149 193, 138 205 C125 212, 112 206, 111 191 L111 174 Z" fill="${f('Femorali/Glutei')}" stroke="${st('Femorali/Glutei')}" stroke-width="1"/>
@@ -4389,11 +4353,9 @@
                             <path d="M132 206 L132 269 L122 269 C118 247, 118 220, 121 205 Z" fill="${fDark('Femorali/Glutei')}" stroke="${st('Femorali/Glutei')}" stroke-width="0.9"/>
                         </g>
 
-                        <!-- Cavo Popliteo -->
                         <ellipse cx="86" cy="276" rx="8" ry="8" fill="#48484A"/>
                         <ellipse cx="134" cy="276" rx="8" ry="8" fill="#48484A"/>
 
-                        <!-- Polpacci Posteriori (Gastrocnemio 3D a 2 capi) -->
                         <g ${gl('Polpacci')}>
                             <path d="M77 284 C68 302, 69 327, 79 343 L85 335 L85 284 Z" fill="${f('Polpacci')}" stroke="${st('Polpacci')}" stroke-width="0.9"/>
                             <path d="M94 284 C102 302, 101 327, 92 343 L86 335 L86 284 Z" fill="${f('Polpacci')}" stroke="${st('Polpacci')}" stroke-width="0.9"/>
@@ -4402,7 +4364,6 @@
                             <path d="M126 284 C118 302, 119 327, 128 343 L134 335 L134 284 Z" fill="${f('Polpacci')}" stroke="${st('Polpacci')}" stroke-width="0.9"/>
                         </g>
 
-                        <!-- Tendine d'Achille & Talloni -->
                         <path d="M79 339 L85.5 333 L92 339 L89 375 L81 375 Z" fill="url(#tendonSheen3D)"/>
                         <path d="M141 339 L134.5 333 L128 339 L131 375 L139 375 Z" fill="url(#tendonSheen3D)"/>
                         <path d="M79 375 L89 375 L91 385 C86 388, 76 388, 74 384 Z" fill="url(#muscleSilver3D)" stroke="#242426" stroke-width="0.85"/>
@@ -4915,7 +4876,6 @@
                 return;
             }
 
-            // Raggruppa le sedute per scheda / giorno di allenamento
             const groupsMap = new Map();
             state.history.forEach(item => {
                 const key = item.dayTitle || 'Allenamento';
@@ -5052,7 +5012,7 @@
             }
         }
 
-        // ==================== TIMER RESISTENTE AL BACKGROUND & CENTRO NOTIFICHE iOS ====================
+        // ==================== TIMER RESISTENTE AL BACKGROUND & LIVE ACTIVITY iOS ====================
         let timerState = {
             duration: 150,
             remaining: 150,
@@ -5065,8 +5025,6 @@
         let silentKeepAliveAudio = null;
         let currentSilentDurationSec = 0;
 
-        // Genera un flusso WAV silenzioso in memoria della durata esatta del recupero,
-        // così il contatore di destra di iOS (-MM:SS) mostra il conto alla rovescia reale!
         function createSilentWavBlobUrl(durationSec = 150) {
             const safeDur = Math.max(1, Math.min(3600, Math.ceil(durationSec)));
             const sampleRate = 8000;
@@ -5092,7 +5050,6 @@
             return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
         }
 
-        // Genera una copertina quadrata con il conto alla rovescia grande e anello di progresso
         function buildLockScreenTimerArtwork(timeStr, progressRatio, isFinished) {
             try {
                 const canvas = document.createElement('canvas');
@@ -5165,7 +5122,25 @@
             } catch (e) {}
         }
 
+        function syncNativeLiveActivity(forceEnd = false) {
+            const plugin = window.Capacitor?.Plugins?.LiveActivityPlugin;
+            if (!plugin) return;
+            try {
+                if (forceEnd || timerState.remaining <= 0) {
+                    plugin.endAll().catch(() => {});
+                    return;
+                }
+                plugin.startOrUpdate({
+                    remainingSeconds: Math.max(1, Math.ceil(timerState.remaining)),
+                    exerciseName: timerState.exerciseName || 'Recupero',
+                    isPaused: !timerState.running
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
         function syncBackgroundLockScreenAudio() {
+            syncNativeLiveActivity(false);
+
             const totalDur = Math.max(1, Math.ceil(timerState.duration || 150));
             const audioEl = ensureSilentAudioElement(totalDur);
             const elapsed = Math.min(totalDur - 0.1, Math.max(0, totalDur - timerState.remaining));
@@ -5278,6 +5253,17 @@
             }, 250);
         }
 
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerState.running = false;
+            timerState.endTime = null;
+            timerState.remaining = timerState.duration;
+            syncBackgroundLockScreenAudio();
+            syncNativeLiveActivity(true);
+            saveTimerState();
+            renderTimerUI(false);
+        }
+
         function toggleTimer() {
             unlockAudio();
             if ('Notification' in window && Notification.permission === 'default') {
@@ -5330,6 +5316,7 @@
         }
 
         function handleTimerFinished() {
+            syncNativeLiveActivity(true);
             playTimerChime();
             if (navigator.vibrate) {
                 navigator.vibrate([250, 120, 250, 120, 400]);
@@ -5398,6 +5385,7 @@
                     timerState.remaining = 0;
                     timerState.endTime = null;
                     saveTimerState();
+                    syncNativeLiveActivity(true);
                     renderTimerUI(true);
                     document.getElementById('bg-alert')?.classList.remove('hidden');
                 } else {
