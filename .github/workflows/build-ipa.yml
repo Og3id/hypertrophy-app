@@ -15,10 +15,17 @@ jobs:
         with:
           node-version: 24
 
-      - name: Installa dipendenze e aggiungi iOS
+      - name: Configura Capacitor e aggiungi iOS
         run: |
           rm -rf node_modules ios
           npm install
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.hypertrophy.app",
+            "appName": "Hypertrophy",
+            "webDir": "www"
+          }
+          EOF
           npx cap add ios
           npx cap sync ios
 
