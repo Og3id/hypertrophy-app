@@ -82,7 +82,7 @@ struct RestTimerLiveActivityWidget: Widget {
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     Text(context.state.exerciseName)
-                        .font(.subheadline.semibold())
+                        .font(.subheadline.weight(.semibold))
                         .foregroundColor(.white)
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
