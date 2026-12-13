@@ -3,3 +3,12 @@
   "appName": "Hypertrophy",
   "webDir": "www"
 }
+{
+  "appId": "com.hypertrophy.app",
+  "appName": "Hypertrophy",
+  "webDir": "www",
+  "server": {
+    "url": "https://og3id.github.io/hypertrophy-app/www/",
+    "cleartext": true
+  }
+}
