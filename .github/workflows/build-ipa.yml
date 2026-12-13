@@ -13,10 +13,11 @@ jobs:
       - name: Configura Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Installa dipendenze e aggiungi iOS
         run: |
+          rm -rf node_modules ios
           npm install
           npx cap add ios
           npx cap sync ios
