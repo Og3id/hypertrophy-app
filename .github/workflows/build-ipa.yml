@@ -23,7 +23,11 @@ jobs:
           {
             "appId": "com.hypertrophy.app",
             "appName": "Hypertrophy",
-            "webDir": "www"
+            "webDir": "www",
+            "server": {
+              "url": "https://og3id.github.io/hypertrophy-app/www/",
+              "cleartext": true
+            }
           }
           EOF
           npx cap add ios
