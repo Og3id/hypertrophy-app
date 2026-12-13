@@ -22,7 +22,7 @@ app_group = project.main_group.find_subpath('App', true)
   app_target.source_build_phase.add_file_reference(file_ref)
 end
 
-# 3. Registra LiveActivityPlugin in AppDelegate.swift (Capacitor 6/7/8/9)
+# 3. Registra LiveActivityPlugin in AppDelegate.swift
 app_delegate_path = 'ios/App/App/AppDelegate.swift'
 delegate_src = File.read(app_delegate_path)
 unless delegate_src.include?('LiveActivityPlugin')
@@ -71,6 +71,8 @@ end
 ext_group.new_file('Info.plist')
 
 ext_target.build_configurations.each do |config|
+  config.build_settings['PRODUCT_NAME'] = ext_name
+  config.build_settings['PRODUCT_MODULE_NAME'] = ext_name
   config.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.hypertrophy.app.RestTimerWidget'
   config.build_settings['INFOPLIST_FILE'] = "#{ext_name}/Info.plist"
   config.build_settings['SWIFT_VERSION'] = '5.0'
@@ -78,6 +80,7 @@ ext_target.build_configurations.each do |config|
   config.build_settings['TARGETED_DEVICE_FAMILY'] = '1,2'
   config.build_settings['GENERATE_INFOPLIST_FILE'] = 'NO'
   config.build_settings['CODE_SIGN_STYLE'] = 'Automatic'
+  config.build_settings['SKIP_INSTALL'] = 'YES'
 end
 
 ['ActivityKit.framework', 'WidgetKit.framework', 'SwiftUI.framework'].each do |fw|
@@ -89,7 +92,7 @@ end
 # 5. Incorpora l'estensione dentro App.app/PlugIns
 app_target.add_dependency(ext_target)
 embed_phase = app_target.new_copy_files_build_phase('Embed App Extensions')
-embed_phase.dst_subfolder_spec = '13' # PlugIns
+embed_phase.dst_subfolder_spec = '13'
 build_file = embed_phase.add_file_reference(ext_target.product_reference)
 build_file.settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
 
