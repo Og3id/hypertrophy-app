@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Configura Capacitor, icona e aggiungi iOS
+      - name: Configura Capacitor, icona, Live Activity e aggiungi iOS
         run: |
           rm -rf node_modules ios
           npm install
@@ -33,6 +33,7 @@ jobs:
           EOF
           npx cap add ios
           npx capacitor-assets generate --ios
+          ruby ios-live-activity/setup_live_activity.rb
           npx cap sync ios
 
       - name: Compila archivio non firmato e crea IPA
