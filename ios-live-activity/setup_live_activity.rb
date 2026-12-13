@@ -22,39 +22,25 @@ app_group = project.main_group.find_subpath('App', true)
   app_target.source_build_phase.add_file_reference(file_ref)
 end
 
-# 3. Registra LiveActivityPlugin in CapacitorView.swift (Capacitor 8/9 SceneDelegate)
-cap_view_path = 'ios/App/App/CapacitorView.swift'
-if File.exist?(cap_view_path)
-  cap_view_src = File.read(cap_view_path)
-  unless cap_view_src.include?('LiveActivityPlugin')
-    if cap_view_src.include?('override func capacitorDidLoad()')
-      cap_view_src.sub!(
-        'override func capacitorDidLoad() {',
-        "override func capacitorDidLoad() {\n        bridge?.registerPluginInstance(LiveActivityPlugin())"
-      )
-    else
-      cap_view_src.sub!(
-        /class CapacitorView[^{]*\{/,
-        "\\0\n    override func capacitorDidLoad() {\n        super.capacitorDidLoad()\n        bridge?.registerPluginInstance(LiveActivityPlugin())\n    }\n"
-      )
-    end
-    File.write(cap_view_path, cap_view_src)
-  end
-else
-  app_delegate_path = 'ios/App/App/AppDelegate.swift'
-  delegate_src = File.read(app_delegate_path)
-  unless delegate_src.include?('LiveActivityPlugin')
-    register_snippet = <<~SWIFT
-      DispatchQueue.main.async {
-              if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                 let vc = scene.windows.first?.rootViewController as? CAPBridgeViewController {
-                  vc.bridge?.registerPluginInstance(LiveActivityPlugin())
+# 3. Registra LiveActivityPlugin in SceneDelegate.swift (Capacitor 9)
+scene_delegate_path = 'ios/App/App/SceneDelegate.swift'
+if File.exist?(scene_delegate_path)
+  scene_src = File.read(scene_delegate_path)
+  unless scene_src.include?('LiveActivityPlugin')
+    hook = <<~SWIFT
+      func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+              DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                  if let windowScene = scene as? UIWindowScene,
+                     let vc = windowScene.windows.first?.rootViewController as? CAPBridgeViewController {
+                      vc.bridge?.registerPluginInstance(LiveActivityPlugin())
+                  }
               }
-          }
-          return true
     SWIFT
-    delegate_src.sub!('return true', register_snippet.strip)
-    File.write(app_delegate_path, delegate_src)
+    scene_src.sub!(
+      'func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {',
+      hook.strip
+    )
+    File.write(scene_delegate_path, scene_src)
   end
 end
 
